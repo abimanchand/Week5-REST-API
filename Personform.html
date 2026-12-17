@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><style>body{font:17px system-ui;margin:30px;color:#163448;background:#eef6f7}form{background:white;padding:24px;max-width:600px}input{font:inherit}input[type=submit]{color:white;background:#12665e;border:none;padding:10px 20px}</style>
+    <title>Add Person</title>
+</head>
+<body>
+
+    <h2>Add New Person</h2>
+
+    <form action="/insertOne" method="POST">
+
+        Name:
+        <input type="text" name="name" required>
+        <br><br>
+
+        Age:
+        <input type="number" name="age" required>
+        <br><br>
+
+        Gender:
+        <input type="text" name="gender" required>
+        <br><br>
+
+        Salary:
+        <input type="number" name="salary" required>
+        <br><br>
+
+        <input type="submit" value="Save Person">
+
+    </form>
+
+</body>
+</html>

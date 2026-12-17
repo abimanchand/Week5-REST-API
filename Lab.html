@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>Week 5 • API client</title>
+<style>
+body{margin:24px auto;max-width:940px;padding:0 15px;font:17px system-ui;color:#173247;background:#edf3f6}
+h1{font-size:26px}button,a{font:600 15px system-ui;color:white;background:#12645e;border:none;padding:9px 12px;margin:3px;cursor:pointer;border-radius:5px;display:inline-block}
+section{background:white;border-left:5px solid #148479;padding:16px 22px;margin:13px 0}
+b,pre{font:17px/1.45 monospace;overflow-wrap:anywhere;white-space:pre-wrap;margin:0} b{font-weight:bold}span{float:right;color:#12645e;font-weight:bold}
+pre{margin-top:8px} table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #dce6eb}a{text-decoration:none}small{color:#486273}
+</style>
+<h1>Week 5 &nbsp; / &nbsp; Express API client</h1>
+<small>Abhiman Chand · 3238354 · AbhimanWeek5DB · personCollection</small>
+<p>Use a fresh lab database. Insert once. The update sets all female salaries to 5555. The delete removes everyone aged 45 or older in this lab collection.</p>
+<a href="/studentinfo" target="_blank">Student form</a><a href="/Showform" target="_blank">Person form</a>
+<div id="tools"></div><button onclick="out.replaceChildren()">Clear display</button>
+<main id="out"></main>
+<script>
+const out=document.querySelector('main');
+function el(parent,tag,text){
+ const node=document.createElement(tag); node.textContent=text; parent.append(node); return node;
+}
+async function run(method,path,body){
+ const r=await fetch(path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+ let data=await r.text();
+ if(r.headers.get('content-type')?.includes('json'))data=JSON.parse(data);
+ const s=el(out,'section','');
+ el(s,'span','HTTP '+r.status);el(s,'b',method+' '+path);
+ if(Array.isArray(data)&&data.length){
+ const t=el(s,'table',''); const head=el(t,'tr','');
+ Object.keys(data[0]).forEach(k=>el(head,'th',k));
+ data.forEach(row=>{const tr=el(t,'tr','');Object.keys(data[0]).forEach(k=>el(tr,'td',row[k]))});
+ }else el(s,'pre',typeof data==='string'?data:JSON.stringify(data,null,2));
+ return [r.status,data]
+}
+for(const entry of ['GET /','GET /about','GET /users/33/books/123','GET /users/334/books/143','GET /user/33/books/123','GET /GetStudents','GET /GetStudent/1','GET /GetStudent/2','GET /GetStudent/3','GET /GetStudent/4','POST /insertMany','GET /persons','GET /findFemalesOver30','GET /countDocuments','PUT /updateManyPersons','DELETE /deleteManyPersons']){
+ el(document.querySelector('#tools'),'button',entry).onclick=async()=>{
+ const [m,p]=entry.split(' ');
+ if(m!=='GET'&&!confirm(entry+' will change the Week 5 collection. Continue?'))return;
+ await run(m,p)
+ }
+}
+</script>
